@@ -1,4 +1,4 @@
-# Complete DSA Patterns Handbook
+﻿# Complete DSA Patterns Handbook
 
 ## Low-level steps, recognition rules, and pseudocode (Java-oriented)
 
@@ -14,25 +14,30 @@
 
 # How to use this handbook
 
-For every problem: 1. **Identify the input shape:** array, string,
-linked list, tree, graph, grid, intervals, or stream. 2. **Identify the
-operation:** find, count, optimize, construct, traverse, or maintain. 3.
-**Look for constraints:** sorted input, contiguous range, duplicates,
-negative values, in-place requirement, streaming input, or weighted
-edges. 4. **Choose a pattern** based on the invariant, not the problem
-title. 5. **State the invariant** before coding. Examples: "the window
-contains no duplicate characters" or "everything before `left` is in its
-final partition." 6. **Write the simplest correct version**, then
-optimize. 7. **Test boundaries:** empty input, one element, duplicates,
-all equal, negative values, overflow, and no solution. 8. **Give
-complexity:** time and auxiliary space.
+For every problem, follow these steps:
+
+1.  **Identify the input shape:** array, string, linked list, tree,
+    graph, grid, intervals, or stream.
+2.  **Identify the operation:** find, count, optimize, construct,
+    traverse, or maintain.
+3.  **Look for constraints:** sorted input, contiguous range,
+    duplicates, negative values, in-place requirement, streaming input,
+    or weighted edges.
+4.  **Choose a pattern** based on the invariant, not the problem title.
+5.  **State the invariant** before coding. Examples: "the window
+    contains no duplicate characters" or "everything before `left` is
+    in its final partition."
+6.  **Write the simplest correct version**, then optimize.
+7.  **Test boundaries:** empty input, one element, duplicates, all
+    equal, negative values, overflow, and no solution.
+8.  **Give complexity:** time and auxiliary space.
 
 ## Complexity reminders
 
 -   One pass: usually `O(n)`.
 -   Sorting: usually `O(n log n)`.
 -   Binary search: `O(log n)`.
--   Nested independent loops: often `O(n²)`.
+-   Nested independent loops: often `O(nÂ²)`.
 -   BFS/DFS with adjacency lists: `O(V + E)`.
 -   A DP table's time is generally the number of states multiplied by
     transitions per state.
@@ -51,11 +56,15 @@ the task has a useful left/right boundary invariant.
 **Typical problems:** pair sum in a sorted array, reverse array/string,
 palindrome check, container with most water, three-sum after sorting.
 
-**Steps** 1. Set `left = 0`, `right = n - 1`. 2. Evaluate the pair or
-boundary condition. 3. If the current pair is too small, move `left`
-right. 4. If too large, move `right` left. 5. If a match is found,
-record it and move one or both pointers as required. 6. Stop when
-pointers cross.
+**Steps**
+
+1. Set `left = 0`, `right = n - 1`.
+2. Evaluate the pair or boundary condition.
+3. If the current pair is too small, move `left` right.
+4. If too large, move `right` left.
+5. If a match is found, record it and move one or both pointers as
+   required.
+6. Stop when pointers cross.
 
 **Pseudocode --- pair sum in sorted array**
 
@@ -165,7 +174,7 @@ function threeSum(a):
 ```
 
 **Complexity:** pair sum/reverse/palindrome `O(n)`; container `O(n)`;
-three-sum `O(n²)` after sorting.
+three-sum `O(nÂ²)` after sorting.
 
 ### B. Same Direction (Read/Write or Slow/Fast)
 
@@ -175,12 +184,14 @@ move zeroes, compact valid elements, partition by a predicate.
 **Invariant:** the region before the write pointer contains the
 processed, retained elements.
 
-**Steps** 1. Initialize a read pointer to scan every element. 2.
-Initialize a write pointer to the next output position. 3. For each read
-element, decide whether it should be retained. 4. If retained, copy/swap
-it to the write position. 5. Advance the write pointer only when an
-output element is written. 6. Return the logical output length or
-modified array.
+**Steps**
+
+1. Initialize a read pointer to scan every element.
+2. Initialize a write pointer to the next output position.
+3. For each read element, decide whether it should be retained.
+4. If retained, copy/swap it to the write position.
+5. Advance the write pointer only when an output element is written.
+6. Return the logical output length or modified array.
 
 **Pseudocode --- remove duplicates from sorted array**
 
@@ -249,15 +260,21 @@ variants.
 **Typical problems:** sort 0s, 1s, 2s; partition around a pivot; group
 low, middle, high values.
 
-**Invariant** - `[0, low)` belongs to low group. - `[low, mid)` belongs
-to middle group. - `[mid, high]` is unclassified. - `(high, n)` belongs
-to high group.
+**Invariant**
 
-**Steps** 1. Set `low = 0`, `mid = 0`, `high = n - 1`. 2. If `a[mid]` is
-low, swap with `a[low]`; increment both. 3. If middle, increment `mid`.
+-   `[0, low)` belongs to low group.
+-   `[low, mid)` belongs to middle group.
+-   `[mid, high]` is unclassified.
+-   `(high, n)` belongs to high group.
+
+**Steps**
+
+1. Set `low = 0`, `mid = 0`, `high = n - 1`.
+2. If `a[mid]` is low, swap with `a[low]`; increment both.
+3. If middle, increment `mid`.
 4. If high, swap with `a[high]`; decrement `high` but do not increment
-`mid`, because the incoming value is unclassified. 5. Stop when
-`mid > high`.
+   `mid`, because the incoming value is unclassified.
+5. Stop when `mid > high`.
 
 ``` text
 function dutchFlag(a):
@@ -293,9 +310,14 @@ The window is `[left, right]`.
 **Typical problems:** maximum/minimum sum of size `k`, average of each
 size-`k` window, count of a condition in each window.
 
-**Steps** 1. Build the first window of size `k`. 2. Compute its metric.
-3. Move right by one: add the entering item. 4. Remove the leaving item
-at `right - k`. 5. Update the answer. 6. Handle `k <= 0` and `k > n`.
+**Steps**
+
+1. Build the first window of size `k`.
+2. Compute its metric.
+3. Move right by one: add the entering item.
+4. Remove the leaving item at `right - k`.
+5. Update the answer.
+6. Handle `k <= 0` and `k > n`.
 
 ``` text
 function maxSumFixedWindow(a, k):
@@ -322,11 +344,15 @@ function maxSumFixedWindow(a, k):
 (positive values), longest substring without repeating characters,
 longest window satisfying a constraint.
 
-**Steps** 1. Move `right` to include a new element. 2. Update window
-state (sum, counts, distinct count). 3. While the window violates the
-condition, move `left` and remove outgoing state. 4. Once valid, update
-the best answer. 5. Be careful: sum-based shrinking is not generally
-valid with negative numbers.
+**Steps**
+
+1. Move `right` to include a new element.
+2. Update window state (sum, counts, distinct count).
+3. While the window violates the condition, move `left` and remove
+   outgoing state.
+4. Once valid, update the best answer.
+5. Be careful: sum-based shrinking is not generally valid with negative
+   numbers.
 
 **Pseudocode --- smallest subarray length with sum at least target
 (positive values)**
@@ -375,11 +401,15 @@ function longestUniqueSubstring(s):
 **Typical problems:** permutation in string, anagram windows, at most
 `k` distinct characters, character replacement.
 
-**Steps** 1. Maintain counts for the current window. 2. Add the incoming
-character. 3. If the constraint is broken, remove characters from the
-left until valid. 4. Compare current counts or update the best length.
+**Steps**
+
+1. Maintain counts for the current window.
+2. Add the incoming character.
+3. If the constraint is broken, remove characters from the left until
+   valid.
+4. Compare current counts or update the best length.
 5. Avoid comparing full maps on every iteration if a maintained match
-counter can do it.
+   counter can do it.
 
 **Pseudocode --- find all anagram start positions**
 
@@ -442,9 +472,12 @@ another appropriate technique instead of blindly shrinking.
 
 **Use:** repeated range-sum queries, subarray sums, cumulative totals.
 
-**Steps** 1. Create `prefix` of length `n + 1`. 2. Set `prefix[0] = 0`.
-3. Set `prefix[i + 1] = prefix[i] + a[i]`. 4. Range sum `[l, r]` is
-`prefix[r + 1] - prefix[l]`.
+**Steps**
+
+1. Create `prefix` of length `n + 1`.
+2. Set `prefix[0] = 0`.
+3. Set `prefix[i + 1] = prefix[i] + a[i]`.
+4. Range sum `[l, r]` is `prefix[r + 1] - prefix[l]`.
 
 ``` text
 function buildPrefix(a):
@@ -549,9 +582,12 @@ function rectangleSum(p, r1, c1, r2, c2):
 **Use:** many range updates, where each operation adds a value to
 `[l, r]`.
 
-**Steps** 1. Create `diff` length `n + 1`, initially zero. 2. For update
-`(l, r, x)`, add `x` at `diff[l]`. 3. Subtract `x` at `diff[r + 1]` if
-in range. 4. Prefix-scan `diff` to recover final values.
+**Steps**
+
+1. Create `diff` length `n + 1`, initially zero.
+2. For update `(l, r, x)`, add `x` at `diff[l]`.
+3. Subtract `x` at `diff[r + 1]` if in range.
+4. Prefix-scan `diff` to recover final values.
 
 ``` text
 function applyRangeUpdates(n, updates):
@@ -661,11 +697,13 @@ function maxProductSubarray(a):
 **Use:** values are in a known bounded range such as `1..n` or `0..n-1`;
 place each value at its target index.
 
-**Steps** 1. At index `i`, calculate target index for `a[i]`. 2. If
-current value is already in the correct place, increment `i`. 3.
-Otherwise swap it into its target position. 4. Do not increment `i`
-after a swap; inspect the new value. 5. Guard duplicates to avoid
-infinite loops.
+**Steps**
+
+1. At index `i`, calculate target index for `a[i]`.
+2. If current value is already in the correct place, increment `i`.
+3. Otherwise swap it into its target position.
+4. Do not increment `i` after a swap; inspect the new value.
+5. Guard duplicates to avoid infinite loops.
 
 ``` text
 function cyclicSort1ToN(a):
@@ -709,10 +747,13 @@ without looping forever.
 **Typical problems:** merge overlaps, insert interval, interval
 intersection, meeting rooms.
 
-**Common steps** 1. Sort intervals by start. 2. Keep a current merged
-interval. 3. If next start is at or before current end, extend current
-end. 4. Otherwise emit current and start a new one. 5. Emit the final
-interval.
+**Common steps**
+
+1. Sort intervals by start.
+2. Keep a current merged interval.
+3. If next start is at or before current end, extend current end.
+4. Otherwise emit current and start a new one.
+5. Emit the final interval.
 
 **Merge overlapping intervals**
 
@@ -894,9 +935,13 @@ function largestRectangle(h):
 
 **Use:** sliding-window maximum/minimum in linear time.
 
-**Steps** 1. Store indices in a deque. 2. Remove indices that have left
-the window. 3. Remove dominated values from the back. 4. Add the current
-index. 5. Once the first full window exists, the front is the answer.
+**Steps**
+
+1. Store indices in a deque.
+2. Remove indices that have left the window.
+3. Remove dominated values from the back.
+4. Add the current index.
+5. Once the first full window exists, the front is the answer.
 
 ``` text
 function slidingWindowMaximum(a, k):
@@ -929,10 +974,14 @@ For minimum, reverse the comparison in the back-pop condition.
 **Use:** find a pattern in text in `O(n + m)` by reusing matched-prefix
 information.
 
-**Steps** 1. Build the LPS array (longest proper prefix that is also
-suffix). 2. Compare text and pattern. 3. On match, advance both. 4. On
-mismatch with `j > 0`, set `j = lps[j - 1]`; do not move text index. 5.
-On mismatch with `j = 0`, advance text index.
+**Steps**
+
+1. Build the LPS array (longest proper prefix that is also suffix).
+2. Compare text and pattern.
+3. On match, advance both.
+4. On mismatch with `j > 0`, set `j = lps[j - 1]`; do not move text
+   index.
+5. On mismatch with `j = 0`, advance text index.
 
 ``` text
 function buildLPS(pattern):
@@ -1123,10 +1172,13 @@ function upperBound(a, target):
 **Use:** minimize/maximize a numeric answer where feasibility is
 monotonic.
 
-**Steps** 1. Define `feasible(x)` precisely. 2. Establish low/high
-bounds. 3. Verify feasibility changes in one direction. 4. Binary-search
-the first true (minimize) or last true (maximize). 5. Make the
-feasibility test correct before optimizing it.
+**Steps**
+
+1. Define `feasible(x)` precisely.
+2. Establish low/high bounds.
+3. Verify feasibility changes in one direction.
+4. Binary-search the first true (minimize) or last true (maximize).
+5. Make the feasibility test correct before optimizing it.
 
 ``` text
 function minimumFeasible(low, high):
@@ -1294,7 +1346,7 @@ function quickSelect(a, kIndex):
             right = pivotIndex - 1
 ```
 
-Expected `O(n)`; worst-case `O(n²)`. Randomized pivot reduces bad-case
+Expected `O(n)`; worst-case `O(nÂ²)`. Randomized pivot reduces bad-case
 likelihood.
 
 ------------------------------------------------------------------------
@@ -1560,7 +1612,7 @@ function intersection(a, b):
 
 ## 3.7 LRU Cache
 
-**Data structures:** HashMap key → doubly linked-list node; doubly
+**Data structures:** HashMap key â†’ doubly linked-list node; doubly
 linked list ordered most-recent at front, least-recent at back.
 
 ``` text
@@ -1590,7 +1642,7 @@ function put(key, value):
 
 ## 3.8 LFU Cache
 
-**Data structures:** key → node; frequency → ordered list;
+**Data structures:** key â†’ node; frequency â†’ ordered list;
 `minFrequency`.
 
 ``` text
@@ -3085,7 +3137,7 @@ inner.
 
 ## 9.5 Subsequence DP
 
-**Longest Increasing Subsequence --- O(n²)**
+**Longest Increasing Subsequence --- O(nÂ²)**
 
 ``` text
 function lis(a):
@@ -3900,7 +3952,7 @@ return matrix
 ```
 
 For rectangular matrices, create a new matrix with dimensions
-`cols × rows`.
+`cols Ã— rows`.
 
 ## 14.4 Transpose
 
@@ -3935,9 +3987,37 @@ if firstColZero: set first column to zero
 
 ## 14.6 Grid BFS / DFS
 
-Use the graph section's grid traversal templates. Always: - check row
-and column bounds, - check blocked/visited state, - mark visited before
-enqueueing, - use four or eight directions as the problem specifies.
+Use the graph section's grid traversal templates. Always check row and
+column bounds, check blocked/visited state, mark visited before
+enqueueing, and use four or eight directions as the problem specifies.
+
+``` text
+function gridBFS(grid, startRow, startCol):
+    rows = number of rows
+    cols = number of columns
+    visited = 2D boolean array(rows, cols), all false
+    queue = empty queue
+
+    queue.enqueue((startRow, startCol))
+    visited[startRow][startCol] = true
+
+    while queue not empty:
+        (r, c) = queue.dequeue()
+        visit(r, c)
+
+        for each (nr, nc) in neighbors of (r, c):
+            if nr, nc in bounds and not visited[nr][nc] and grid[nr][nc] is open:
+                visited[nr][nc] = true      // mark BEFORE enqueue
+                queue.enqueue((nr, nc))
+
+function gridDFS(grid, r, c):
+    if r, c out of bounds or visited[r][c] or grid[r][c] blocked:
+        return
+    visited[r][c] = true
+    visit(r, c)
+    for each (nr, nc) in neighbors of (r, c):
+        gridDFS(grid, nr, nc)
+```
 
 ------------------------------------------------------------------------
 
@@ -4129,85 +4209,67 @@ Use the Union-Find template in Graphs. For a sequence of edge additions,
 union endpoints; `find(a) == find(b)` answers whether two nodes are
 connected.
 
+``` text
+parent = array where parent[x] = x   // every node is its own set
+rank   = array of zeros              // union by rank
+
+function find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])   // path compression
+    return parent[x]
+
+function union(a, b):
+    ra = find(a)
+    rb = find(b)
+    if ra == rb: return               // already connected
+    if rank[ra] < rank[rb]: swap(ra, rb)
+    parent[rb] = ra
+    if rank[ra] == rank[rb]: rank[ra] += 1
+
+function connected(a, b):
+    return find(a) == find(b)
+```
+
 ------------------------------------------------------------------------
 
 # 16. Pattern Recognition Quick Reference
 
-  -----------------------------------------------------------------------
-  Problem wording / clue              Likely pattern
-  ----------------------------------- -----------------------------------
-  Sorted array, pair from both ends   Two pointers --- opposite ends
-
-  Remove/compact/filter in-place      Two pointers --- same direction
-
-  Three categories / pivot partition  Dutch National Flag
-
-  Contiguous range of fixed length    Fixed sliding window
-
-  Longest/shortest valid contiguous   Variable sliding window
-  range                               
-
-  Repeated range sum                  Prefix sum
-
-  Count subarrays with target sum     Prefix sum + HashMap
-  incl. negatives                     
-
-  Many range additions                Difference array
-
-  Maximum contiguous sum              Kadane
-
-  Values in `1..n`, missing/duplicate Cyclic sort / index placement
-
-  Merge overlapping time ranges       Merge intervals
-
-  Nearest greater/smaller element     Monotonic stack
-
-  Maximum/minimum for each window     Monotonic deque
-
-  Pattern search in string            KMP / Rabin-Karp / Z
-
-  Sorted search space                 Binary search
-
-  Minimum possible capacity / maximum Binary search on answer
-  feasible value                      
-
-  Kth smallest/largest                Quick select or heap
-
-  Linked list cycle/middle            Fast and slow
-
-  Reverse list/sublist/groups         Linked-list reversal
-
-  Nested brackets                     Stack
-
-  Tree levels                         BFS
-
-  Tree path / subtree property        DFS
-
-  Shortest path unweighted            BFS
-
-  Shortest path weighted nonnegative  Dijkstra
-
-  Negative edge weights               Bellman-Ford
-
-  Dependency ordering                 Topological sort
-
-  Connect components / MST            DSU
-
-  Generate all choices                Backtracking
-
-  Optimize overlapping subproblems    Dynamic programming
-
-  Local choice with proof of          Greedy
-  optimality                          
-
-  Top K / streaming median            Heap
-
-  Prefix dictionary / word lookup     Trie
-
-  Range query + updates               Segment tree / Fenwick
-
-  Static range min/max                Sparse table
-  -----------------------------------------------------------------------
+| Problem wording / clue                              | Likely pattern                     |
+|-----------------------------------------------------|------------------------------------|
+| Sorted array, pair from both ends                   | Two pointers (opposite ends)       |
+| Remove / compact / filter in-place                  | Two pointers (same direction)      |
+| Three categories / pivot partition                  | Dutch National Flag                |
+| Contiguous range of fixed length                    | Fixed sliding window               |
+| Longest / shortest valid contiguous range           | Variable sliding window            |
+| Repeated range sum                                  | Prefix sum                         |
+| Count subarrays with target sum (incl. negatives)   | Prefix sum + HashMap               |
+| Many range additions                                | Difference array                   |
+| Maximum contiguous sum                              | Kadane                             |
+| Values in `1..n`, missing / duplicate               | Cyclic sort / index placement      |
+| Merge overlapping time ranges                       | Merge intervals                    |
+| Nearest greater / smaller element                   | Monotonic stack                    |
+| Maximum / minimum for each window                   | Monotonic deque                    |
+| Pattern search in string                            | KMP / Rabin-Karp / Z               |
+| Sorted search space                                 | Binary search                      |
+| Minimum possible capacity / maximum feasible value  | Binary search on answer            |
+| Kth smallest / largest                              | Quick select or heap               |
+| Linked list cycle / middle                          | Fast and slow                      |
+| Reverse list / sublist / groups                     | Linked-list reversal               |
+| Nested brackets                                     | Stack                              |
+| Tree levels                                         | BFS                                |
+| Tree path / subtree property                        | DFS                                |
+| Shortest path unweighted                            | BFS                                |
+| Shortest path weighted nonnegative                  | Dijkstra                           |
+| Negative edge weights                               | Bellman-Ford                       |
+| Dependency ordering                                 | Topological sort                   |
+| Connect components / MST                            | DSU                                |
+| Generate all choices                                | Backtracking                       |
+| Optimize overlapping subproblems                    | Dynamic programming                |
+| Local choice with proof of optimality                | Greedy                             |
+| Top K / streaming median                            | Heap                               |
+| Prefix dictionary / word lookup                     | Trie                               |
+| Range query + updates                               | Segment tree / Fenwick             |
+| Static range min / max                              | Sparse table                       |
 
 ------------------------------------------------------------------------
 
@@ -4239,17 +4301,21 @@ connected.
 
 # 18. Final Interview Practice Checklist
 
-For each pattern, do not move on until you can: - Explain the
-recognition clue in one sentence. - State the invariant. - Derive the
-pseudocode without looking. - Implement it in Java. - Explain time and
-space complexity. - Test empty, singleton, duplicate, sorted,
-reverse-sorted, and boundary cases. - Explain at least one alternative
-and why you chose this pattern.
+For each pattern, do not move on until you can:
 
-**Suggested practice sequence:** arrays/strings → hashing → two pointers
-→ sliding window → prefix sum → binary search → linked lists →
-stack/queue → intervals → trees → heaps → greedy → backtracking → graphs
-→ DP → tries → advanced data structures.
+-   Explain the recognition clue in one sentence.
+-   State the invariant.
+-   Derive the pseudocode without looking.
+-   Implement it in Java.
+-   Explain time and space complexity.
+-   Test empty, singleton, duplicate, sorted, reverse-sorted, and
+    boundary cases.
+-   Explain at least one alternative and why you chose this pattern.
+
+**Suggested practice sequence:** arrays/strings â†’ hashing â†’ two pointers
+â†’ sliding window â†’ prefix sum â†’ binary search â†’ linked lists â†’
+stack/queue â†’ intervals â†’ trees â†’ heaps â†’ greedy â†’ backtracking â†’ graphs
+â†’ DP â†’ tries â†’ advanced data structures.
 
 **Important:** This handbook contains pattern templates and
 representative problem templates for every named topic in the
